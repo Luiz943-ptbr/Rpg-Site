@@ -1,0 +1,5 @@
+/* SESSÕES — agenda, presença e histórico */
+.sessao-card { gap: var(--e4); }
+.sessao-topo { display: flex; align-items: flex-start; gap: var(--e4); }
+.sessao-topo h3 { margin-bottom: var(--e1); }
+.sessao-card .sessao-card .sessao-cancelada h3 { text-decoration: line-through; color: var(--cor-texto-suave); }

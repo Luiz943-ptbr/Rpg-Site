@@ -1,0 +1,218 @@
+/* =========================================================
+   COMPONENTES — blocos reutilizáveis em todas as páginas
+   ========================================================= */
+
+/* ---------- Título da página e trilha ---------- */
+.trilha ol { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e2); font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.trilha li + li::before { content: "›"; margin-right: var(--e2); color: var(--cor-borda-forte); }
+.trilha a { color: var(--cor-texto-suave); }
+.trilha [aria-current] { color: var(--cor-texto); }
+
+.titulo-pagina { display: flex; flex-direction: column; gap: var(--e2); }
+.titulo-pagina .sobretitulo { font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor-destaque); }
+.titulo-pagina .lead { max-width: 60ch; color: var(--cor-texto-suave); }
+.titulo-pagina .acoes { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e2); }
+
+/* ---------- Abas do módulo (rolam na horizontal em telas pequenas) ---------- */
+.submenu { margin-inline: calc(var(--e4) * -1); border-bottom: 1px solid var(--cor-borda); }
+.submenu ul { display: flex; gap: var(--e1); overflow-x: auto; padding-inline: var(--e4); scrollbar-width: thin; scroll-snap-type: x proximity; }
+.submenu a {
+  display: block; white-space: nowrap; padding: var(--e3) var(--e3); scroll-snap-align: start;
+  text-decoration: none; font-size: var(--t-sm); font-weight: 500; color: var(--cor-texto-suave);
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.submenu a:hover { color: var(--cor-texto); }
+.submenu a[aria-current="page"] { color: var(--cor-primaria); border-bottom-color: var(--cor-primaria); }
+@media (min-width: 40rem) { .submenu { margin-inline: 0; } .submenu ul { padding-inline: 0; } }
+
+/* ---------- Seções ---------- */
+.secao { display: flex; flex-direction: column; gap: var(--e4); }
+.secao > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e2) var(--e4); }
+.secao-descricao { color: var(--cor-texto-suave); max-width: 60ch; }
+
+/* ---------- Cartões e grades ---------- */
+.card {
+  display: flex; flex-direction: column; gap: var(--e3); padding: var(--e4);
+  background: var(--cor-superficie); border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-3); box-shadow: var(--sombra-1);
+}
+.card > h3 { font-size: var(--t-lg); }
+.card .meta { font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.card .acoes { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: auto; }
+
+.grade-cards { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+
+/* ---------- Lista de linhas ---------- */
+.lista { display: flex; flex-direction: column; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-3); overflow: hidden; }
+.lista > li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e4); padding: var(--e3) var(--e4); }
+.lista > li + li { border-top: 1px solid var(--cor-borda); }
+.lista .principal { flex: 1 1 10rem; min-width: 0; display: flex; flex-direction: column; }
+.lista .principal a { text-decoration: none; }
+.lista .principal a:hover { text-decoration: underline; }
+.lista .meta { font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.lista .acoes { display: flex; flex-wrap: wrap; gap: var(--e2); }
+
+.avatar {
+  flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-primaria) 16%, transparent); color: var(--cor-primaria);
+  font-family: var(--fonte-titulo); font-weight: 700;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: 2.75rem; padding: 0 var(--e4); cursor: pointer; text-decoration: none; text-align: center;
+  font-weight: 600; font-size: var(--t-base); line-height: 1.2;
+  color: var(--cor-sobre-primaria); background: var(--cor-primaria);
+  border: 1px solid transparent; border-radius: var(--raio-2);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.botao:hover { background: var(--cor-primaria-hover); color: var(--cor-sobre-primaria); }
+.botao-secundario { color: var(--cor-texto); background: transparent; border-color: var(--cor-borda-forte); }
+.botao-secundario:hover { background: var(--cor-superficie-2); color: var(--cor-texto); }
+.botao-perigo { color: var(--cor-perigo); background: transparent; border-color: color-mix(in srgb, var(--cor-perigo) 55%, transparent); }
+.botao-perigo:hover { background: color-mix(in srgb, var(--cor-perigo) 10%, transparent); color: var(--cor-perigo); }
+.botao-pequeno { min-height: 2.25rem; padding: 0 var(--e3); font-size: var(--t-sm); }
+.botao:disabled { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 29.99rem) { .acoes-formulario .botao, .titulo-pagina .acoes .botao { flex: 1 1 100%; } }
+
+/* ---------- Formulários ---------- */
+.formulario { display: flex; flex-direction: column; gap: var(--e4); padding: var(--e4); background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-3); }
+.formulario fieldset { display: flex; flex-direction: column; gap: var(--e4); min-width: 0; margin: 0; padding: 0; border: 0; }
+.formulario legend { padding: 0; margin-bottom: var(--e2); font-weight: 600; }
+.campo { display: flex; flex-direction: column; gap: var(--e1); }
+.campo label { font-weight: 500; font-size: var(--t-sm); }
+.campo small { color: var(--cor-texto-suave); font-size: var(--t-sm); }
+.campo .obrigatorio { color: var(--cor-perigo); }
+.campo input, .campo select, .campo textarea {
+  width: 100%; min-height: 2.75rem; padding: var(--e2) var(--e3);
+  background: var(--cor-fundo); border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-2);
+}
+.campo textarea { min-height: 7rem; resize: vertical; }
+.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--cor-texto-suave); }
+.campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible { outline-offset: 0; border-color: var(--cor-primaria); }
+.campo input:user-invalid, .campo textarea:user-invalid { border-color: var(--cor-perigo); }
+.campo input[type="file"] { padding: var(--e2); min-height: 0; }
+.campo input[readonly] { background: var(--cor-superficie-2); }
+.acoes-formulario { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3); }
+.linha-campos { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+
+.mensagem-formulario { min-height: 1.5rem; font-size: var(--t-sm); }
+.mensagem-formulario.erro { color: var(--cor-perigo); }
+.mensagem-formulario.sucesso { color: var(--cor-sucesso); }
+
+/* Opções em formato de botões (ex.: presença) */
+.opcoes { display: flex; flex-wrap: wrap; gap: var(--e2); border: 0; margin: 0; padding: 0; min-width: 0; }
+.opcoes legend { padding: 0; margin-bottom: var(--e2); font-size: var(--t-sm); font-weight: 500; }
+.opcoes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcoes label {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 var(--e4); cursor: pointer;
+  border: 1px solid var(--cor-borda-forte); border-radius: 999px; font-size: var(--t-sm); font-weight: 500;
+}
+.opcoes label:hover { background: var(--cor-superficie-2); }
+.opcoes input:checked + label { background: color-mix(in srgb, var(--cor-primaria) 14%, transparent); border-color: var(--cor-primaria); color: var(--cor-primaria); }
+.opcoes input:focus-visible + label { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+
+/* ---------- Selos ---------- */
+.badge {
+  display: inline-flex; align-items: center; padding: 0.125rem var(--e2); border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  color: var(--cor-texto-suave); background: var(--cor-superficie-2);
+}
+.badge-primario { color: var(--cor-primaria); background: color-mix(in srgb, var(--cor-primaria) 14%, transparent); }
+.badge-sucesso { color: var(--cor-sucesso); background: color-mix(in srgb, var(--cor-sucesso) 14%, transparent); }
+.badge-alerta { color: var(--cor-alerta); background: color-mix(in srgb, var(--cor-alerta) 16%, transparent); }
+.badge-perigo { color: var(--cor-perigo); background: color-mix(in srgb, var(--cor-perigo) 12%, transparent); }
+
+/* ---------- Estados e avisos ---------- */
+.estado-vazio { padding: var(--e5) var(--e4); text-align: center; color: var(--cor-texto-suave); border: 1px dashed var(--cor-borda-forte); border-radius: var(--raio-3); }
+.nota { padding: var(--e3) var(--e4); font-size: var(--t-sm); color: var(--cor-texto-suave); background: var(--cor-superficie-2); border-radius: var(--raio-2); }
+.somente-mestre { border-left: 3px solid var(--cor-destaque); padding-left: var(--e4); }
+.somente-mestre > header .badge { color: var(--cor-destaque); background: color-mix(in srgb, var(--cor-destaque) 14%, transparent); }
+
+.dados { display: grid; gap: var(--e2) var(--e5); grid-template-columns: 1fr; }
+.dados dt { font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.dados dd { font-weight: 500; margin-bottom: var(--e2); }
+@media (min-width: 40rem) { .dados { grid-template-columns: max-content 1fr; } .dados dd { margin-bottom: 0; } }
+
+/* ---------- Comunicado do mural ---------- */
+.aviso { display: flex; flex-direction: column; gap: var(--e2); padding: var(--e4); background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-left: 4px solid var(--cor-primaria); border-radius: var(--raio-3); }
+.aviso-automatico { border-left-color: var(--cor-borda-forte); background: transparent; }
+.aviso .origem { display: flex; flex-wrap: wrap; gap: 0 var(--e2); font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.aviso .origem strong { color: var(--cor-texto); }
+.aviso h3 { font-size: var(--t-base); font-family: var(--fonte-corpo); }
+
+/* ---------- Diálogo de confirmação ---------- */
+.dialogo { width: min(92vw, 28rem); padding: 0; color: var(--cor-texto); background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio-3); box-shadow: 0 20px 50px rgb(0 0 0 / 0.25); }
+.dialogo::backdrop { background: rgb(20 18 15 / 0.55); }
+.dialogo-corpo { display: flex; flex-direction: column; gap: var(--e3); padding: var(--e5); }
+.dialogo-corpo .acoes-formulario { justify-content: flex-end; margin-top: var(--e2); }
+.dialogo-corpo p { color: var(--cor-texto-suave); }
+
+/* ---------- Bloco de data (sessões) ---------- */
+.data-bloco {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 3.5rem; padding: var(--e2) 0; border-radius: var(--raio-2); line-height: 1.1;
+  background: color-mix(in srgb, var(--cor-primaria) 12%, transparent); color: var(--cor-primaria);
+}
+.data-bloco strong { font-size: var(--t-xl); font-family: var(--fonte-titulo); }
+.data-bloco span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+
+/* ---------- Presença (grupo de opções + botão) ---------- */
+.presenca { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--e3); }
+
+/* Cartões da mesma linha com a mesma altura */
+.grade-cards > li { display: flex; }
+.grade-cards > li > .card { flex: 1; }
+
+/* ---------- Corpo da página e textos longos ---------- */
+.pagina-corpo { display: flex; flex-direction: column; gap: var(--e6); }
+.texto-quebra, .ficha-texto { white-space: pre-wrap; overflow-wrap: anywhere; }
+.nota-alerta { border-left: 3px solid var(--cor-alerta); }
+.presencas-resumo { font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.presencas-resumo summary { cursor: pointer; min-height: 2.25rem; display: flex; align-items: center; }
+.presencas-resumo ul { padding: var(--e2) 0 0 var(--e4); list-style: disc; }
+.estado-vazio a { overflow-wrap: anywhere; }
+.codigo-convite { font-size: var(--t-xl); }
+
+/* Mensagens vazias não ocupam espaço */
+.mensagem-formulario:empty { display: none; }
+
+/* ---------- Objetivos: sessão + missões, e escolha de sessões ---------- */
+.sessao-grupo { display: flex; flex-direction: column; gap: var(--e4); }
+.missoes-da-sessao { display: flex; flex-direction: column; gap: var(--e3); padding-left: var(--e4); border-left: 3px solid var(--cor-borda-forte); flex: 1 1 100%; }
+.missoes-da-sessao h4 { font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cor-texto-suave); }
+.lista > li > .missoes-da-sessao { margin: var(--e1) 0 var(--e2) var(--e1); }
+.opcoes-check { display: flex; flex-direction: column; gap: var(--e1); max-height: 14rem; overflow-y: auto; padding: var(--e2); background: var(--cor-fundo); border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-2); }
+.opcao-check { display: flex; align-items: center; gap: var(--e3); min-height: 2.5rem; }
+.opcao-check input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--cor-primaria); }
+.opcao-check label { flex: 1; font-size: var(--t-base); font-weight: 400; }
+fieldset.campo { min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset.campo legend { padding: 0; margin-bottom: var(--e1); font-weight: 500; font-size: var(--t-sm); }
+
+/* Blocos do mestre empilhados com respiro entre si */
+#area-mestre { display: flex; flex-direction: column; gap: var(--e6); }
+#area-mestre:empty { display: none; }
+
+/* ---------- NPCs: cartão compacto (imagem menor que a de personagem) ---------- */
+.npc-card .personagem-imagem { aspect-ratio: auto; height: 6.5rem; font-size: 2rem; }
+.npc-historico { font-size: var(--t-sm); color: var(--cor-texto-suave); }
+.npc-historico summary { cursor: pointer; min-height: 2rem; display: flex; align-items: center; }
+.npc-historico p { padding-top: var(--e1); }
+
+/* ---------- Nome de usuário clicável e janelinha de perfil ---------- */
+.nome-usuario {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  text-decoration: underline dotted; text-underline-offset: 0.2em; text-decoration-color: var(--cor-borda-forte);
+}
+.nome-usuario:hover { color: var(--cor-primaria); text-decoration-color: currentColor; }
+.perfil-janela { width: min(92vw, 20rem); }
+.perfil-janela .dialogo-corpo { align-items: stretch; }
+.perfil-avatar { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; }
+.perfil-pronomes { font-style: italic; color: var(--cor-primaria); }
+.perfil-descricao { color: var(--cor-texto); overflow-wrap: anywhere; }
+.perfil-form { padding: 0; border: 0; background: transparent; }
+
+/* ---------- Chat: apagar mensagem (mestre) ---------- */
+.chat-apagar { font: inherit; font-size: 0.75rem; color: var(--cor-texto-suave); background: none; border: 0; padding: var(--e1); cursor: pointer; text-decoration: underline; }
+.chat-apagar:hover { color: var(--cor-perigo); }

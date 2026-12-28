@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-auth="pendente">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Você será o mestre desta campanha.">
+    <title>Nova campanha | Site RPG</title>
+    <link rel="stylesheet" href="../../css/geral.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/paginas/campanhas.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+    <script src="../../js/supabase.js" defer></script>
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/geral.js" defer></script>
+    <script src="../../js/perfil.js" defer></script>
+    <script src="../../js/paginas/campanhas.js" defer></script>
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="estrutura">
+
+        <!-- MENU LATERAL (barra inferior no celular) -->
+        <aside class="menu-lateral">
+            <header class="cabecalho">
+                <a href="../../index.html" class="logo">SITE RPG</a>
+            </header>
+            <nav class="navegacao" aria-label="Menu principal">
+                <ul>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="index.html" class="ativo" aria-current="page">Campanhas</a></li>
+                    <li><a href="../personagens/index.html">Meus Personagens</a></li>
+                    <li><a href="../cartinhas/index.html">Cartinhas</a></li>
+                    <li><a href="../homebrews/index.html">Homebrews</a></li>
+                </ul>
+            </nav>
+            <div class="conta">
+                <button type="button" id="nome-usuario" class="nome-usuario" aria-label="Meu perfil"></button>
+                <button type="button" class="botao botao-secundario botao-pequeno" data-sair>Sair</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo" id="conteudo">
+            <nav class="trilha" aria-label="Você está em">
+                <ol>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="index.html">Campanhas</a></li>
+                    <li aria-current="page">Nova campanha</li>
+                </ol>
+            </nav>
+
+            <header class="titulo-pagina">
+                <h1>Nova campanha</h1>
+                <p class="lead">Você será o mestre desta campanha.</p>
+            </header>
+
+            <div class="pagina-corpo" id="pagina-corpo">
+                <form class="formulario" id="form-criar-campanha">
+                <fieldset>
+                <legend>Dados gerais</legend>
+                <div class="campo">
+                <label for="nome">Nome da campanha <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="nome" name="nome" required maxlength="120">
+                </div>
+                <div class="campo">
+                <label for="sistema">Sistema de RPG <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="sistema" name="sistema" required aria-describedby="sistema-ajuda" maxlength="100">
+                <small id="sistema-ajuda">Ex.: D&amp;D 5e, Tormenta20, Ordem Paranormal.</small>
+                </div>
+                <div class="campo">
+                <label for="descricao">Descrição <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <textarea id="descricao" name="descricao" rows="4" required></textarea>
+                </div>
+                <div class="campo">
+                <label for="capa">Imagem de capa (opcional)</label>
+                <input type="file" id="capa" name="capa" aria-describedby="capa-ajuda" accept="image/jpeg,image/png,image/webp">
+                <small id="capa-ajuda">JPG, PNG ou WebP, até 5 MB.</small>
+                </div>
+                </fieldset>
+                <p class="nota">O código de convite e a data de criação são gerados automaticamente.</p>
+                <p id="mensagem-criar" class="mensagem-formulario" role="alert" aria-live="polite"></p>
+                <div class="acoes-formulario">
+                <button type="submit" class="botao">Criar campanha</button>
+                <a class="botao botao-secundario" href="index.html">Cancelar</a>
+                </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

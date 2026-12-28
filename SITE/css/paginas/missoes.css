@@ -1,0 +1,8 @@
+/* MISSÕES — estados e conteúdo bloqueado */
+.missao-card { border-left: 4px solid var(--cor-borda-forte); }
+.missao-andamento { border-left-color: var(--cor-primaria); }
+.missao-concluida { border-left-color: var(--cor-sucesso); }
+.missao-cancelada { border-left-color: var(--cor-perigo); opacity: 0.85; }
+.missao-bloqueada { border-style: dashed; border-left-style: dashed; background: transparent; box-shadow: none; }
+.missao-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e2); }
+.missao-bloqueada .bloqueio { color: var(--cor-texto-suave); font-style: italic; }

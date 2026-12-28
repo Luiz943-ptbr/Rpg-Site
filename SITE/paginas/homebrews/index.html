@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-auth="pendente">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Guarde suas homebrews e vincule-as a personagens e campanhas.">
+    <title>Homebrews | Site RPG</title>
+    <link rel="stylesheet" href="../../css/geral.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+    <script src="../../js/supabase.js" defer></script>
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/geral.js" defer></script>
+    <script src="../../js/perfil.js" defer></script>
+    
+    <script src="../../js/paginas/homebrews.js" defer></script>
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="estrutura">
+
+        <!-- MENU LATERAL (barra inferior no celular) -->
+        <aside class="menu-lateral">
+            <header class="cabecalho">
+                <a href="../../index.html" class="logo">SITE RPG</a>
+            </header>
+            <nav class="navegacao" aria-label="Menu principal">
+                <ul>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="../campanhas/index.html">Campanhas</a></li>
+                    <li><a href="../personagens/index.html">Meus Personagens</a></li>
+                    <li><a href="../cartinhas/index.html">Cartinhas</a></li>
+                    <li><a href="index.html" class="ativo" aria-current="page">Homebrews</a></li>
+                </ul>
+            </nav>
+            <div class="conta">
+                <button type="button" id="nome-usuario" class="nome-usuario" aria-label="Meu perfil"></button>
+                <button type="button" class="botao botao-secundario botao-pequeno" data-sair>Sair</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo" id="conteudo">
+            <nav class="trilha" aria-label="Você está em">
+                <ol>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li aria-current="page">Homebrews</li>
+                </ol>
+            </nav>
+
+            <header class="titulo-pagina">
+                <h1>Homebrews</h1>
+                <p class="lead">Guarde suas homebrews e vincule-as a personagens e campanhas. Só você vê esta lista.</p>
+            </header>
+
+            <div class="pagina-corpo" id="pagina-corpo">
+                <p id="mensagem-homebrews" class="mensagem-formulario" role="status" aria-live="polite"></p>
+                <section class="secao" aria-labelledby="sec-form-titulo">
+                    <h2 id="sec-form-titulo">Bloco de texto</h2>
+                    <div id="area-form"></div>
+                </section>
+                <section class="secao" aria-labelledby="sec-lista-titulo">
+                    <h2 id="sec-lista-titulo">Minhas homebrews</h2>
+                    <div id="lista-homebrews"><p class="estado-vazio" role="status">Carregando…</p></div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

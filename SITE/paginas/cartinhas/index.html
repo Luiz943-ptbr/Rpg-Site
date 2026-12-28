@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-auth="pendente">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Envie propostas, dúvidas e pedidos ao mestre da mesa e acompanhe as respostas.">
+    <title>Cartinhas | Site RPG</title>
+    <link rel="stylesheet" href="../../css/geral.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/paginas/cartinhas.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+    <script src="../../js/supabase.js" defer></script>
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/geral.js" defer></script>
+    <script src="../../js/perfil.js" defer></script>
+    <script src="../../js/cartinhas-comum.js" defer></script>
+    <script src="../../js/paginas/cartinhas.js" defer></script>
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="estrutura">
+
+        <!-- MENU LATERAL (barra inferior no celular) -->
+        <aside class="menu-lateral">
+            <header class="cabecalho">
+                <a href="../../index.html" class="logo">SITE RPG</a>
+            </header>
+            <nav class="navegacao" aria-label="Menu principal">
+                <ul>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="../campanhas/index.html">Campanhas</a></li>
+                    <li><a href="../personagens/index.html">Meus Personagens</a></li>
+                    <li><a href="index.html" class="ativo" aria-current="page">Cartinhas</a></li>
+                    <li><a href="../homebrews/index.html">Homebrews</a></li>
+                </ul>
+            </nav>
+            <div class="conta">
+                <button type="button" id="nome-usuario" class="nome-usuario" aria-label="Meu perfil"></button>
+                <button type="button" class="botao botao-secundario botao-pequeno" data-sair>Sair</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo" id="conteudo">
+            <nav class="trilha" aria-label="Você está em">
+                <ol>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li aria-current="page">Cartinhas</li>
+                </ol>
+            </nav>
+
+            <header class="titulo-pagina">
+                <h1>Cartinhas</h1>
+                <p class="lead">Envie propostas, dúvidas e pedidos ao mestre da mesa e acompanhe as respostas.</p>
+            </header>
+
+            <div class="pagina-corpo" id="pagina-corpo">
+                <p id="mensagem-cartinhas" class="mensagem-formulario" role="status" aria-live="polite"></p>
+                <p id="estado-geral" class="estado-vazio" role="status" hidden></p>
+                <section class="secao" id="sec-recebidas" aria-labelledby="sec-recebidas-titulo">
+                <h2 id="sec-recebidas-titulo">Recebidas</h2>
+                <div id="lista-recebidas"><p class="estado-vazio" role="status">Carregando…</p></div>
+                </section>
+                <section class="secao" id="sec-enviar" aria-labelledby="sec-enviar-titulo">
+                <h2 id="sec-enviar-titulo">Enviar cartinha</h2>
+                <div id="area-enviar"></div>
+                </section>
+                <section class="secao" id="sec-enviadas" aria-labelledby="sec-enviadas-titulo">
+                <h2 id="sec-enviadas-titulo">Enviadas</h2>
+                <div id="lista-enviadas"><p class="estado-vazio" role="status">Carregando…</p></div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

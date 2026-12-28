@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-auth="pendente">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Campanhas em que você participa. Entre com um código ou crie a sua.">
+    <title>Campanhas | Site RPG</title>
+    <link rel="stylesheet" href="../../css/geral.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/paginas/campanhas.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+    <script src="../../js/supabase.js" defer></script>
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/geral.js" defer></script>
+    <script src="../../js/perfil.js" defer></script>
+    <script src="../../js/paginas/campanhas.js" defer></script>
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="estrutura">
+
+        <!-- MENU LATERAL (barra inferior no celular) -->
+        <aside class="menu-lateral">
+            <header class="cabecalho">
+                <a href="../../index.html" class="logo">SITE RPG</a>
+            </header>
+            <nav class="navegacao" aria-label="Menu principal">
+                <ul>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="index.html" class="ativo" aria-current="page">Campanhas</a></li>
+                    <li><a href="../personagens/index.html">Meus Personagens</a></li>
+                    <li><a href="../cartinhas/index.html">Cartinhas</a></li>
+                    <li><a href="../homebrews/index.html">Homebrews</a></li>
+                </ul>
+            </nav>
+            <div class="conta">
+                <button type="button" id="nome-usuario" class="nome-usuario" aria-label="Meu perfil"></button>
+                <button type="button" class="botao botao-secundario botao-pequeno" data-sair>Sair</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo" id="conteudo">
+            <nav class="trilha" aria-label="Você está em">
+                <ol>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li aria-current="page">Campanhas</li>
+                </ol>
+            </nav>
+
+            <header class="titulo-pagina">
+                <h1>Campanhas</h1>
+                <p class="lead">Campanhas em que você participa. Entre com um código ou crie a sua.</p>
+                <div class="acoes">
+                    <a class="botao" href="criar.html">Nova campanha</a>
+                </div>
+            </header>
+
+            <div class="pagina-corpo" id="pagina-corpo">
+                <section class="secao" id="minhas-campanhas" aria-labelledby="minhas-campanhas-titulo">
+                <h2 id="minhas-campanhas-titulo">Minhas campanhas</h2>
+                <p id="estado-campanhas" class="estado-vazio" role="status">Carregando…</p>
+                <ul id="lista-campanhas" class="grade-cards"></ul>
+                <p><a href="arquivadas.html">Ver campanhas arquivadas</a></p>
+                </section>
+                <section class="secao entrar-campanha" id="entrar-campanha" aria-labelledby="entrar-campanha-titulo">
+                <h2 id="entrar-campanha-titulo">Entrar em uma campanha</h2>
+                <p class="secao-descricao">Digite o código de convite fornecido pelo mestre. Você entrará como jogador.</p>
+                <form class="formulario" id="form-entrar-campanha">
+                <div class="campo">
+                <label for="codigo-campanha">Código da campanha</label>
+                <input type="text" id="codigo-campanha" name="codigo-campanha" maxlength="12" pattern="[A-Za-z0-9]{1,12}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="codigo-campanha-ajuda" required>
+                <small id="codigo-campanha-ajuda">Até 12 caracteres, somente letras e números.</small>
+                </div>
+                <p id="mensagem-codigo" class="mensagem-formulario" role="alert" aria-live="polite"></p>
+                <div class="acoes-formulario">
+                <button type="submit" class="botao">Entrar na campanha</button>
+                </div>
+                </form>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

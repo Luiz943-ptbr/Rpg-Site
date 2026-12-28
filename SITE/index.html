@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-auth="pendente">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Suas próximas sessões, as novidades e os avisos das suas campanhas.">
+    <title>Início | Site RPG</title>
+    <link rel="stylesheet" href="css/geral.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas/inicio.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/geral.js" defer></script>
+    <script src="js/perfil.js" defer></script>
+    <script src="js/paginas/inicio.js" defer></script>
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="estrutura">
+
+        <!-- MENU LATERAL (barra inferior no celular) -->
+        <aside class="menu-lateral">
+            <header class="cabecalho">
+                <a href="index.html" class="logo">SITE RPG</a>
+            </header>
+            <nav class="navegacao" aria-label="Menu principal">
+                <ul>
+                    <li><a href="index.html" class="ativo" aria-current="page">Início</a></li>
+                    <li><a href="paginas/campanhas/index.html">Campanhas</a></li>
+                    <li><a href="paginas/personagens/index.html">Meus Personagens</a></li>
+                    <li><a href="paginas/cartinhas/index.html">Cartinhas</a></li>
+                    <li><a href="paginas/homebrews/index.html">Homebrews</a></li>
+                </ul>
+            </nav>
+            <div class="conta">
+                <button type="button" id="nome-usuario" class="nome-usuario" aria-label="Meu perfil"></button>
+                <button type="button" class="botao botao-secundario botao-pequeno" data-sair>Sair</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo" id="conteudo">
+            <header class="titulo-pagina">
+                <h1>Início</h1>
+                <p class="lead">Suas próximas sessões, as novidades e os avisos das suas campanhas.</p>
+            </header>
+
+            <div class="pagina-corpo" id="pagina-corpo">
+                <div class="inicio-grade">
+                <section class="secao inicio-sessoes" id="proximas-sessoes" aria-labelledby="proximas-sessoes-titulo">
+                <h2 id="proximas-sessoes-titulo">Próximas sessões</h2>
+                <div id="inicio-lista-sessoes"><p class="estado-vazio" role="status">Carregando…</p></div>
+                </section>
+                <section class="secao inicio-atividades" id="atividades" aria-labelledby="atividades-titulo">
+                <h2 id="atividades-titulo">Atividades recentes</h2>
+                <div id="inicio-lista-atividades"><p class="estado-vazio" role="status">Carregando…</p></div>
+                </section>
+                <section class="secao inicio-avisos" id="avisos" aria-labelledby="avisos-titulo">
+                <h2 id="avisos-titulo">Avisos</h2>
+                <div id="inicio-lista-avisos"><p class="estado-vazio" role="status">Carregando…</p></div>
+                </section>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
