@@ -1,0 +1,9 @@
+/* INÍCIO — sessões, atividades e avisos */
+.inicio-grade { display: grid; gap: var(--e6); }
+.sessao-resumo { display: flex; align-items: center; gap: var(--e4); }
+.atividades time { font-size: var(--t-sm); color: var(--cor-texto-suave); }
+@media (min-width: 64rem) {
+  .inicio-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start;
+    grid-template-areas: "sessoes avisos" "atividades avisos"; }
+  .inicio-sessoes { grid-area: sessoes; } .inicio-atividades { grid-area: atividades; } .inicio-avisos { grid-area: avisos; }
+}

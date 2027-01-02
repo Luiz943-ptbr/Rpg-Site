@@ -1,0 +1,18 @@
+.dado-link { padding: 0 .35em; border: 1px dashed currentColor; border-radius: var(--raio-1); background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.dado-link:hover { background: color-mix(in srgb, var(--cor-primaria) 30%, transparent); }
+.rolagem-bandeja { position: fixed; right: var(--e3); bottom: calc(5rem + env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; flex-direction: column-reverse; gap: var(--e2); width: min(19rem, calc(100vw - 1.5rem)); }
+@media (min-width: 56rem) { .rolagem-bandeja { bottom: var(--e4); } }
+.rolagem-aviso { position: relative; border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-3); background: var(--cor-superficie); color: var(--cor-texto); box-shadow: 0 10px 30px rgb(0 0 0 / .4); animation: abrir .25s ease; }
+.rolagem-aviso > p { margin: 0; padding: var(--e3) 2rem var(--e3) var(--e3); }
+.rolagem-card { display: flex; flex-direction: column; padding: var(--e3); text-align: start; }
+.rolagem-total { font-family: var(--fonte-titulo); font-size: 3rem; line-height: 1.1; }
+.rolagem-detalhe { display: flex; flex-direction: column; gap: var(--e1); border-top: 1px solid var(--cor-borda); padding-top: var(--e2); }
+.rolagem-dados { display: flex; flex-wrap: wrap; gap: 4px; }
+.dado-face { display: grid; place-items: center; width: 2rem; height: 2.15rem; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: var(--energia); color: #fff; font-weight: 700; font-size: .875rem; }
+.dado-face.descartado { opacity: .35; }
+.hist-botao { position: fixed; right: 0; top: 45%; z-index: 35; writing-mode: vertical-rl; padding: var(--e3) var(--e2); border: 0; border-radius: var(--raio-3) 0 0 var(--raio-3); background: var(--cor-primaria); color: var(--cor-sobre-primaria); font: inherit; font-weight: 700; cursor: pointer; }
+.hist-painel { position: fixed; right: 2.75rem; top: 5vh; bottom: 12vh; z-index: 35; width: min(17rem, calc(100vw - 4rem)); display: flex; flex-direction: column; gap: var(--e2); padding: var(--e3); border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-3); background: var(--cor-superficie); box-shadow: 0 10px 30px rgb(0 0 0 / .4); }
+.hist-painel h3 { margin: 0; font-size: 1.125rem; }
+.hist-lista { display: flex; flex-direction: column; gap: var(--e2); overflow-y: auto; }
+.hist-item { flex: none; display: grid; place-items: center; min-height: 4.5rem; padding: 0; border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-2); background: var(--cor-superficie-2); color: inherit; font: inherit; cursor: pointer; }
+.hist-item > .rolagem-card { width: 100%; }

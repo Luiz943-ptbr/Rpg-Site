@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-auth="pendente">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Cadastre ou edite um personagem da sua biblioteca pessoal.">
+    <title>Personagem | Site RPG</title>
+    <link rel="stylesheet" href="../../css/geral.css">
+    <link rel="stylesheet" href="../../css/componentes.css">
+    <link rel="stylesheet" href="../../css/paginas/personagens.css">
+    <link rel="stylesheet" href="../../css/paginas/escudo.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous" defer></script>
+    <script src="../../js/supabase.js" defer></script>
+    <script src="../../js/auth.js" defer></script>
+    <script src="../../js/geral.js" defer></script>
+    <script src="../../js/perfil.js" defer></script>
+    
+    <script src="../../js/paginas/personagem-form.js" defer></script>
+    <script src="../../js/dicas.js" defer></script>
+    <link rel="stylesheet" href="../../css/tema.css">
+    <script src="../../js/visual.js"></script>
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="estrutura">
+
+        <!-- MENU LATERAL (barra inferior no celular) -->
+        <aside class="menu-lateral">
+            <header class="cabecalho">
+                <a href="../../index.html" class="logo">SITE RPG</a>
+            </header>
+            <nav class="navegacao" aria-label="Menu principal">
+                <ul>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="../campanhas/index.html">Campanhas</a></li>
+                    <li><a href="index.html" class="ativo" aria-current="page">Meus Personagens</a></li>
+                    <li><a href="../cartinhas/index.html">Cartinhas</a></li>
+                    <li><a href="../homebrews/index.html">Homebrews</a></li>
+                    <li><a href="../anotacoes/index.html">Anotações</a></li>
+                </ul>
+            </nav>
+            <div class="conta">
+                <button type="button" id="nome-usuario" class="nome-usuario" aria-label="Meu perfil"></button>
+                <button type="button" class="botao botao-secundario botao-pequeno" data-sair>Sair</button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="conteudo" id="conteudo">
+            <nav class="trilha" aria-label="Você está em">
+                <ol>
+                    <li><a href="../../index.html">Início</a></li>
+                    <li><a href="index.html">Meus Personagens</a></li>
+                    <li aria-current="page">Personagem</li>
+                </ol>
+            </nav>
+
+            <header class="titulo-pagina">
+                <h1 id="titulo-personagem">Novo personagem</h1>
+                <p class="lead">Cadastre ou edite um personagem da sua biblioteca pessoal.</p>
+            </header>
+
+            <div class="pagina-corpo" id="pagina-corpo">
+                <p class="meta">Depois de criar, a ficha abre para você escolher origem, classe, atributos, perícias e equipamento.</p>
+<form class="formulario" id="form-personagem">
+                <div class="campo">
+                <label for="nome">Nome do personagem <span class="obrigatorio" aria-hidden="true">*</span></label>
+                <input type="text" id="nome" name="nome" required maxlength="120">
+                </div>
+                <div id="campo-imagem">
+                <div class="campo">
+                <label for="imagem">Imagem (opcional)</label>
+                <input type="file" id="imagem" name="imagem" aria-describedby="imagem-ajuda" accept="image/jpeg,image/png,image/webp">
+                <small id="imagem-ajuda">JPG, PNG ou WebP, até 5 MB.</small>
+                </div>
+                </div>
+                <p id="mensagem-personagem" class="mensagem-formulario" role="alert" aria-live="polite"></p>
+                <div class="acoes-formulario">
+                <button type="submit" name="salvar" class="botao">Salvar personagem</button>
+                <a class="botao botao-secundario" id="cancelar-personagem" href="index.html">Cancelar</a>
+                </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

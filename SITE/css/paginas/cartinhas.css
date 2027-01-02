@@ -1,0 +1,26 @@
+/* CARTINHAS */
+.cartinha-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2); }
+.cartinha-resposta { padding: var(--e3); background: var(--cor-superficie-2); border-radius: var(--raio-2); }
+.cartinha-encerrar { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e2); padding-top: var(--e3); border-top: 1px solid var(--cor-borda); }
+.cartinha-discussao { height: auto; max-height: min(55vh, 28rem); min-height: 6rem; }
+
+/* escolha da resposta do mestre: 4 opções com explicação */
+fieldset.campo .opcao-resposta { position: relative; }
+.opcao-resposta input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcao-resposta label {
+  display: flex; flex-direction: column; gap: 0.125rem; padding: var(--e3) var(--e4); cursor: pointer;
+  background: var(--cor-fundo); border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-2);
+}
+.opcao-resposta label small { font-weight: 400; color: var(--cor-texto-suave); }
+.opcao-resposta label:hover { background: var(--cor-superficie-2); }
+.opcao-resposta input:checked + label { border-color: var(--cor-primaria); background: color-mix(in srgb, var(--cor-primaria) 10%, var(--cor-fundo)); }
+.opcao-resposta input:focus-visible + label { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+#form-resposta fieldset.campo { gap: var(--e2); }
+.cartinha-original { gap: var(--e3); }
+
+/* caixa de texto da discussão (mesmo visual dos demais campos) */
+#form-discussao textarea {
+  width: 100%; min-height: 4.5rem; padding: var(--e2) var(--e3); resize: vertical;
+  background: var(--cor-fundo); border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-2);
+}
+#form-discussao textarea:focus-visible { outline-offset: 0; border-color: var(--cor-primaria); }

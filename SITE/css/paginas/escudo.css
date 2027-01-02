@@ -1,0 +1,39 @@
+.stats { display: flex; flex-direction: column; gap: var(--e2); width: 100%; }
+.stats-linha, .stats-caixas > div, .stats-barra { border: 1px solid var(--cor-borda); border-radius: var(--raio-3); }
+.stats-linha, .stats-barra { display: flex; justify-content: space-between; align-items: center; padding: var(--e2) var(--e3); }
+.stats-barra { background: var(--cor-superficie-2); padding-block: 0; }
+.stats-barra button { min-width: 2.5rem; min-height: 2.5rem; background: none; border: 0; color: inherit; font-size: 1.25rem; cursor: pointer; }
+.stats-caixas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e2); }
+.stats-caixas > div { display: flex; flex-direction: column; align-items: center; padding: var(--e3) var(--e1); }
+.stats-caixas strong { font-size: var(--t-lg); }
+.stats-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--e3); }
+.agente { align-items: center; text-align: center; }
+.agente .stats { text-align: start; }
+.foto-redonda { width: 7rem; height: 7rem; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--cor-superficie-2); font-weight: 600; }
+.foto-redonda img { width: 100%; height: 100%; object-fit: cover; }
+.iniciativa .foto-redonda { width: 3rem; height: 3rem; }
+.iniciativa input { width: 5rem; min-height: 2.5rem; }
+.combate { display: grid; gap: var(--e4); align-items: start; }
+@media (min-width: 60rem) { .combate { grid-template-columns: 1fr 1fr; } }
+.combate[hidden] { display: none; }
+
+/* Atributos: sempre cinco quadrados na mesma linha */
+.stats-fileira { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--e1); }
+.stats-fileira > div:not(.campo) { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px solid var(--cor-borda); border-radius: var(--raio-3); overflow: hidden; }
+.stats-fileira .campo input { width: 100%; min-width: 0; padding-inline: 2px; text-align: center; }
+.stats-fileira .campo label { text-align: center; }
+
+/* Barras coloridas */
+.barra { display: flex; flex-direction: column; gap: var(--e1); text-align: start; }
+.barra-vida { --cor-barra: #c62828; }
+.barra-san { --cor-barra: #7b2cbf; }
+.barra-pe { --cor-barra: #e8b400; }
+.barra-trilho { height: 0.875rem; border-radius: 999px; overflow: hidden; border: 1px solid var(--cor-barra); background: var(--cor-superficie-2); }
+.barra-trilho span { display: block; height: 100%; background: var(--cor-barra); transition: width .2s; }
+.barra-controles { display: flex; justify-content: center; align-items: center; gap: 2px; }
+.barra-controles button { min-width: 2rem; min-height: 2.25rem; padding: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-3); background: none; color: inherit; cursor: pointer; }
+.barra-controles input { width: 3.25rem; min-width: 0; min-height: 2.25rem; padding: 0 2px; text-align: center; }
+.barra-rodadas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e2); padding: var(--e2); border: 2px solid var(--cor-barra); border-radius: var(--raio-3); }
+.barra-rodadas > span { flex-basis: 100%; text-align: center; }
+.esfera { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--cor-barra); background: none; cursor: pointer; }
+.esfera[aria-pressed="true"] { background: var(--cor-barra); }
